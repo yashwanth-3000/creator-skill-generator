@@ -4,7 +4,7 @@
 
 Use it to make an AI write like you, capture a brand voice, or turn a creator's method into a workflow your agent can follow.
 
-[Website](https://creator-skill-generator.vercel.app) · [Install](#install) · [Example result](examples/) · [How it works](#how-it-works) · [Demo of the original web app](https://youtu.be/VQdmyS9Zhng)
+[Install](#install) · [Example result](examples/) · [How it works](#how-it-works) · [Website](https://creator-skill-generator.vercel.app) · [Demo of the original web app](https://youtu.be/VQdmyS9Zhng)
 
 ## Install
 
@@ -27,7 +27,7 @@ codex plugin marketplace add yashwanth-3000/creator-skill-generator
 codex plugin add creator-skill-generator@creator-skills
 ```
 
-**claude.ai:** download [the zip](https://creator-skill-generator.vercel.app/downloads/creator-skill-generator.zip) and upload it in the skills settings.
+**claude.ai:** download [the zip](https://github.com/yashwanth-3000/creator-skill-generator/raw/main/website/public/downloads/creator-skill-generator.zip) and upload it in the skills settings.
 
 There is no server, account or API key. The agent you already use does the work. The bundled scripts need Python 3.9 or later and nothing else. YouTube links also need [yt-dlp](https://github.com/yt-dlp/yt-dlp) or [uv](https://docs.astral.sh/uv/).
 
