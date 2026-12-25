@@ -1,64 +1,61 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "./page.module.css";
 import { SiteHeader } from "@/components/site-header";
 
+export const metadata: Metadata = {
+  title: "How it works",
+  description:
+    "How Creator Skill Generator turns posts, videos and articles into a tested agent skill, with every rule traced to a real quote.",
+};
+
 const stats = [
-  { value: "3", label: "Input paths: raw text, Twitter/X, and YouTube." },
-  { value: "2", label: "Versioned API workflows in one FastAPI backend." },
-  { value: "4", label: "Core bundle layers users can inspect and keep." },
-  { value: "1", label: "Main goal: reusable skill output, not one-off prompting." },
+  { value: "8", label: "Steps, from choosing one job to installing the result." },
+  { value: "3+", label: "Pieces must show a pattern before it becomes a firm rule." },
+  { value: "1 in 5", label: "Pieces are held back to test the finished skill." },
+  { value: "0", label: "Accounts or API keys needed from us." },
 ];
 
 const corpusItems = [
-  {
-    tag: "paste",
-    title: "Raw creator text",
-    body: "scripts, notes, workflows",
-  },
-  {
-    tag: "x",
-    title: "Twitter/X import",
-    body: "recent posts grouped into one corpus",
-  },
-  {
-    tag: "yt",
-    title: "YouTube transcripts",
-    body: "video language folded into the same flow",
-  },
+  { tag: "file", title: "Your files", body: "posts, essays, transcripts" },
+  { tag: "x", title: "X archive", body: "your own export, without retweets" },
+  { tag: "link", title: "Links", body: "YouTube, articles, RSS feeds" },
 ];
 
 const bundleRows = [
   "SKILL.md",
-  "references/framework.md",
   "references/examples.md",
   "references/sources.md",
+  "assets/style.json",
+  "scripts/check_draft.py",
+  "evals/evals.json",
   "agents/openai.yaml",
 ];
 
 const traceSteps = [
   {
-    title: "Request enters a versioned route.",
-    body: "A generation call lands on /api/v1 for raw paste or /api/v2 when the user wants Twitter/X or YouTube ingestion.",
+    title: "Agree on one job.",
+    body: "Write launch tweets, or plan a week of meals. A skill that tries to do everything loads at the wrong time.",
   },
   {
-    title: "Validation rejects weak or unsafe inputs.",
-    body: "Minimum content length, URL requirements, username bounds, and path traversal guards all run before the generation pipeline starts.",
+    title: "Collect and number the sources.",
+    body: "Files and links become clean text. Each piece gets an ID, so every rule can point back to where it came from.",
   },
   {
-    title: "Optional fetchers pull external source material.",
-    body: "The X client resolves recent tweets while the YouTube client gathers transcript text so every route ends with one normalized corpus.",
+    title: "Measure, then read.",
+    body: "A script counts length, openings, punctuation and repeated phrases. Your agent reads the work and logs evidence with quotes.",
   },
   {
-    title: "CrewAI extracts what actually repeats.",
-    body: "The backend looks for tone, structure, constraints, workflow steps, and source-backed examples instead of producing a generic prompt dump.",
+    title: "Write a short skill.",
+    body: "SKILL.md holds what is needed every time. Examples and sources go in separate files that load only when needed.",
   },
   {
-    title: "The bundle is assembled around one entrypoint.",
-    body: "SKILL.md becomes the activation surface, heavier guidance is split into references, and optional openai.yaml metadata is added when requested.",
+    title: "Check every quote.",
+    body: "A script looks up each quote in the source it names, and also checks the format, links and leftover secrets.",
   },
   {
-    title: "Delivery stays portable.",
-    body: "The API can return files immediately, persist the bundle under generated_skills, and expose later list, fetch, copy, delete, and zip export paths.",
+    title: "Test it on unseen work.",
+    body: "Your agent writes with and without the skill, then compares both with a real piece it has not read.",
   },
 ];
 
@@ -66,22 +63,22 @@ const principles = [
   {
     number: "01",
     title: "Evidence over invention",
-    body: "The product is most useful when it starts from real creator material. It should infer the workflow from evidence instead of guessing it from a vague brief.",
+    body: "If a pattern cannot be backed by a real quote, it does not go in. If the sample is small, the skill says so.",
   },
   {
     number: "02",
-    title: "The entrypoint stays short",
-    body: "SKILL.md should explain the repeatable job clearly, not carry every example and note. Bigger material belongs in references where it can be loaded only when needed.",
+    title: "Leave out the obvious",
+    body: "Any good model already writes clearly. A skill earns its place with the details the model would get wrong.",
   },
   {
     number: "03",
-    title: "Portable output is the feature",
-    body: "A good result is one the user can review, export, reinstall, and use again in a later task. That is why package shape matters as much as the generation step.",
+    title: "Plain files you own",
+    body: "The result is a folder of text you can read, edit, share and use in more than one agent.",
   },
   {
     number: "04",
-    title: "The product state stays honest",
-    body: "The backend is the working product today. The website is the shell around it. Being explicit about that makes both the UX and the roadmap clearer.",
+    title: "Style, not identity",
+    body: "Learning from someone is fine. Posing as them is not, and every skill built from someone else's work says that.",
   },
 ];
 
@@ -105,9 +102,8 @@ export default function AboutPage() {
             reusable <span>skills.</span>
           </h1>
           <p className={styles.heroLead}>
-            Creator Skill Generator turns creator source material into portable,
-            SKILL.md-centered bundles. This page explains the product in plain
-            language and keeps the layout intentionally article-like.
+            Creator Skill Generator is a skill for building skills. Your own agent
+            runs it, reads real content, and writes a tested SKILL.md folder.
           </p>
         </section>
 
@@ -166,9 +162,8 @@ export default function AboutPage() {
 
             <div className={styles.prose}>
               <p>
-                This is the main structural move in the product. Different kinds
-                of creator material are normalized into one corpus, then written
-                back out as a package that can be reviewed, exported, and reused.
+                Different kinds of content become one numbered set of sources, then
+                a folder you can review, install and share.
               </p>
             </div>
 
@@ -196,7 +191,7 @@ export default function AboutPage() {
                 <p className={styles.flowHeading}>Portable skill package</p>
                 <div className={styles.bundlePanel}>
                   <p className={styles.bundlePanelLabel}>Generated bundle</p>
-                  <p className={styles.bundlePanelTitle}>creator-skill/</p>
+                  <p className={styles.bundlePanelTitle}>write-ana-launch-tweets/</p>
                   <div className={styles.bundleTree}>
                     {bundleRows.map((row) => (
                       <div key={row} className={styles.bundleRow}>
@@ -207,7 +202,7 @@ export default function AboutPage() {
                   </div>
                 </div>
                 <p className={styles.bundleNote}>
-                  Reusable in skills-compatible tools and exportable as zip.
+                  Works in Claude Code, Codex and other agents that support skills.
                 </p>
               </div>
             </div>
@@ -216,10 +211,9 @@ export default function AboutPage() {
           <section id="trace" className={styles.section}>
             <div className={styles.traceHeader}>
               <div>
-                <p className={styles.sectionKicker}>Request flow</p>
-                <h2>Source to skill bundle</h2>
+                <p className={styles.sectionKicker}>How it works</p>
+                <h2>From source to tested skill</h2>
               </div>
-              <span className={styles.traceMeta}>example backend trace</span>
             </div>
 
             <div className={styles.traceCard}>
@@ -263,21 +257,20 @@ export default function AboutPage() {
 
           <section className={styles.ctaBand}>
             <p className={styles.sectionKicker}>Next step</p>
-            <h2>Explore the backend-first product surface.</h2>
+            <h2>Build your first skill.</h2>
             <p className={styles.ctaBody}>
-              The home page covers the generation flow. This page explains why
-              the product is structured that way.
+              One command to install, then describe what you want in plain words.
             </p>
 
             <div className={styles.ctaActions}>
-              <Link className={`${styles.button} ${styles.buttonDark}`} href="/create-new-skill">
-                <span>Create a Skill</span>
+              <Link className={`${styles.button} ${styles.buttonDark}`} href="/install">
+                <span>Get the skill</span>
                 <span className={styles.buttonIcon} aria-hidden="true">
                   →
                 </span>
               </Link>
-              <Link className={`${styles.button} ${styles.buttonGhostLight}`} href="/skills">
-                <span>Browse Skills</span>
+              <Link className={`${styles.button} ${styles.buttonGhostLight}`} href="/guides/make-ai-write-like-you">
+                <span>Read the guide</span>
                 <span className={styles.buttonGhostLightIcon} aria-hidden="true">
                   →
                 </span>

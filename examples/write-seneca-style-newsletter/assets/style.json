@@ -1,0 +1,81 @@
+{
+  "measured_from": "20 piece(s), 23620 words",
+  "avoid": [
+    "fast-paced",
+    "dive into",
+    "here's the thing",
+    "the truth is",
+    "worth noting",
+    "in conclusion",
+    "takeaway",
+    "game changer",
+    "level up",
+    "mindset",
+    "stay tuned",
+    "until next time",
+    "thanks for reading",
+    "memento mori",
+    "amor fati",
+    "dichotomy of control",
+    "the obstacle is the way",
+    "the ancients",
+    "the stoics",
+    "seneca",
+    "dear reader",
+    "at the end of the day",
+    "in a world where",
+    "let that sink in",
+    "ask yourself",
+    "thee",
+    "thou",
+    "nay",
+    "whither"
+  ],
+  "never": [
+    "emoji",
+    "hashtags",
+    "all_caps_words"
+  ],
+  "ranges": {
+    "words": [
+      350,
+      600
+    ],
+    "words_per_sentence": [
+      15,
+      30
+    ],
+    "longest_sentence": [
+      36,
+      74
+    ],
+    "words_per_paragraph": [
+      70,
+      220
+    ],
+    "contractions_per_100": [
+      0,
+      0.8
+    ],
+    "second_person_per_100": [
+      0.7,
+      6.1
+    ],
+    "semicolons_per_100": [
+      0.8,
+      3.0
+    ],
+    "questions_per_100": [
+      0,
+      1.3
+    ],
+    "em_dashes_per_100": [
+      0,
+      0.8
+    ],
+    "exclamation_marks_per_100": [
+      0,
+      0.6
+    ]
+  }
+}

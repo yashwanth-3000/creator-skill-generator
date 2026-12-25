@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "creator-skill-backend"
-version = "1.0.0"
+version = "2.0.0"
 description = "Unified backend: generate Codex/Claude Code skill packages from raw paste, Twitter, or YouTube content."
 requires-python = ">=3.11"
 dependencies = [
@@ -16,12 +16,14 @@ dependencies = [
   "crewai>=0.130,<1.0",
   "httpx>=0.28,<1.0",
   "youtube-transcript-api>=1.0,<2.0",
+  "supabase>=2.0,<3.0",
 ]
 
 [project.optional-dependencies]
 dev = [
   "httpx>=0.28,<1.0",
   "pytest>=8.3,<9.0",
+  "pyyaml>=6.0,<7.0",
 ]
 
 [tool.hatch.build.targets.wheel]

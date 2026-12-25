@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { HostedNotice } from "@/components/hosted-notice";
 import styles from "./create-skill-wizard.module.css";
 import viewerStyles from "./skill-viewer.module.css";
 import { SkillViewer } from "./skill-viewer";
@@ -444,6 +445,8 @@ export function CreateSkillWizard() {
               : "Connecting…"}
         </span>
       </div>
+
+      {health === "down" && <HostedNotice />}
 
       {/* Results (shown instead of form when available) */}
       {result && (

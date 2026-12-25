@@ -1,0 +1,21 @@
+{
+  "name": "creator-skills",
+  "description": "Build agent skills from real creator content",
+  "owner": {
+    "name": "Yashwanth Krishna",
+    "url": "https://github.com/yashwanth-3000"
+  },
+  "plugins": [
+    {
+      "name": "creator-skill-generator",
+      "source": "./skills/creator-skill-generator",
+      "strict": false,
+      "version": "2.0.0",
+      "description": "Turn tweets, YouTube videos, newsletters, blog posts or your own writing into a tested agent skill, with every rule traced to a real quote.",
+      "homepage": "https://creator-skill-generator.vercel.app",
+      "repository": "https://github.com/yashwanth-3000/creator-skill-generator",
+      "keywords": ["agent-skills", "skill-generator", "skill-builder", "writing-style", "brand-voice", "content-creation"],
+      "category": "productivity"
+    }
+  ]
+}

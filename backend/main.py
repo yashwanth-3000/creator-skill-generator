@@ -33,7 +33,7 @@ settings = get_settings()
 
 app = FastAPI(
     title=settings.app_name,
-    version="1.0.0",
+    version="2.0.0",
     description=(
         "Generate Codex / Claude Code skill packages from creator content.\n\n"
         "- **v1** — paste raw content and generate a skill\n"
@@ -342,7 +342,7 @@ def _copy_file_content(request: ExportFileRequest) -> JSONResponse:
 def root():
     return {
         "service": settings.app_name,
-        "version": "1.0.0",
+        "version": "2.0.0",
         "docs": "/docs",
         "workflows": {
             "v1": {"prefix": "/api/v1", "description": "Raw paste workflow"},
@@ -369,7 +369,7 @@ def health():
     return {
         "status": "ok",
         "service": settings.app_name,
-        "version": "1.0.0",
+        "version": "2.0.0",
     }
 
 

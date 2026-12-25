@@ -1,8 +1,10 @@
 # Creator Skill Backend
 
-This directory contains the main unified backend for Creator Skill Generator.
+> **Optional.** Most people should [install the skill](../README.md#install) instead. It runs in your own agent, checks more, and needs no server or API key. Use this backend if you want to offer skill generation as a web service.
 
-It is the current production-oriented implementation and merges the earlier raw-paste flow and the later Twitter/X + YouTube flow into one FastAPI service.
+This directory contains the unified web backend for Creator Skill Generator.
+
+It merges the earlier raw-paste flow and the later Twitter/X + YouTube flow into one FastAPI service.
 
 ## What This Backend Is For
 
@@ -32,25 +34,6 @@ The current official guidance and verified public examples point to a few stable
 - clear constraints and output formats are better than broad motivational prose
 
 That is why this backend is designed to generate one central `SKILL.md` plus reference files, instead of dumping everything into one enormous markdown file.
-
-## Why This Is More Accurate Than A Generic Skill Creator
-
-Codex includes a built-in `$skill-creator`, and Anthropic provides official skill-creation guidance plus an official `skill-creator` skill in its skills ecosystem.
-
-Those are strong starting points when a person wants to author a skill from scratch.
-
-This backend is more accurate for **creator-derived skills** because it starts from source evidence instead of only a manual description:
-
-- raw pasted creator content
-- Twitter/X posts
-- YouTube transcripts
-
-That lets the backend generate a more grounded package:
-
-- extracted workflow patterns from real material
-- constraints inferred from real examples
-- references built from the source corpus
-- a leaner `SKILL.md` with bulk detail moved into reference files
 
 ## What The Backend Generates
 
@@ -188,9 +171,7 @@ backend/
 │   ├── twitter_client.py  # X integration
 │   └── youtube_client.py  # Transcript ingestion
 ├── generated_skills/      # Persisted skill bundles
-├── testsprite_tests/      # Main TestSprite suite
-├── workflow-1/            # Reference raw-paste prototype
-├── workflow-2/            # Reference X/YouTube prototype
+├── tests/                 # Unit tests
 ├── PRD.md
 ├── Procfile
 ├── nixpacks.toml
@@ -263,48 +244,29 @@ curl -X POST http://localhost:8000/api/v2/generate-skill/youtube \
   }'
 ```
 
-## Where TestSprite Is Located
+## Tests
 
-The current backend TestSprite suite is here:
+```bash
+uv run --extra dev pytest
+```
 
-- [`testsprite_tests/`](testsprite_tests/)
-
-Key files include:
-
-- [`testsprite_tests/testsprite-mcp-test-report.md`](testsprite_tests/testsprite-mcp-test-report.md)
-- [`testsprite_tests/testsprite-mcp-test-report.html`](testsprite_tests/testsprite-mcp-test-report.html)
-- [`testsprite_tests/testsprite_backend_test_plan.json`](testsprite_tests/testsprite_backend_test_plan.json)
-- [`testsprite_tests/standard_prd.json`](testsprite_tests/standard_prd.json)
-- [`testsprite_tests/tmp/test_results.json`](testsprite_tests/tmp/test_results.json)
-
-This is the main TestSprite folder for the active unified backend.
-
-The older snapshots also keep their own historical test folders:
-
-- [`workflow-1/testsprite_tests/`](workflow-1/testsprite_tests/)
-- [`workflow-2/testsprite_tests/`](workflow-2/testsprite_tests/)
+These need no API key. Past TestSprite runs are in [`../extras/testsprite/`](../extras/testsprite/) and are optional.
 
 ## Relationship To The Workflow Snapshots
 
 This backend supersedes both reference folders:
 
-- [`workflow-1/`](workflow-1/) corresponds to the raw-paste-only stage
-- [`workflow-2/`](workflow-2/) corresponds to the extended Twitter/X + YouTube stage
+- [`workflow-1/`](../extras/legacy/workflow-1/) corresponds to the raw-paste-only stage
+- [`workflow-2/`](../extras/legacy/workflow-2/) corresponds to the extended Twitter/X + YouTube stage
 
 Their logic is now merged into [`main.py`](main.py) under:
 
 - `/api/v1`
 - `/api/v2`
 
-## Live Backend
+## Deploying
 
-The repo currently points to this deployed service:
-
-- `https://creator-skill-backend-production.up.railway.app`
-
-If that deployment is active, docs should be available at:
-
-- `https://creator-skill-backend-production.up.railway.app/docs`
+`Procfile` and `nixpacks.toml` are set up for Railway. There is no public deployment at the moment. Add access control before you make one: anyone who can reach the API can spend your OpenAI credit, and the delete routes have no access check.
 
 ## Summary
 

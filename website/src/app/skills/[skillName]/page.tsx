@@ -13,25 +13,11 @@ export async function generateMetadata(
   const { skillName } = await params;
 
   return {
-    title: `${skillName} | Creator Skill Generator`,
+    title: skillName,
+    robots: { index: false },
     description: `Inspect files, downloads, and bundle status for ${skillName}.`,
   };
 }
-
-const detailNotes = [
-  {
-    endpoint: "Supabase — skill + files",
-    detail: "Fetches the skill record and all associated files from the database.",
-  },
-  {
-    endpoint: "Delete from Supabase",
-    detail: "Removes the skill and its files from the database.",
-  },
-  {
-    endpoint: "Install to Codex / Claude",
-    detail: "One-click copy of a shell command to install the skill bundle locally.",
-  },
-];
 
 export default async function SkillDetailPage({ params }: SkillDetailPageProps) {
   const { skillName } = await params;

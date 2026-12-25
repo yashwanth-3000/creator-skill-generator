@@ -1,0 +1,49 @@
+{
+  "skill_name": "creator-skill-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "these are my last 60 posts (posts.txt). every time i ask for a launch tweet i have to explain how i write. can you fix that for good",
+      "expected_output": "An installable voice skill for launch tweets, built from posts.txt",
+      "assertions": [
+        "validate.py was run with --corpus and reports 0 errors",
+        "The skill name says the task, not only the person",
+        "Every strong rule in SKILL.md is backed by at least three pieces in evidence.md",
+        "The final message says which rules are tentative and what was not tested"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "make a skill out of this cooking channel so you can plan my week of meals the way she does: [playlist link]",
+      "expected_output": "A method skill with ordered steps, decisions and an output template",
+      "assertions": [
+        "The skill describes a process and does not imitate how she talks",
+        "SKILL.md says it does not speak for the creator",
+        "Decisions are written as if-then rules"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "here are two of my blog posts, build a skill that writes like me",
+      "expected_output": "A skill with tentative rules, and a clear statement that the sample is small",
+      "assertions": [
+        "The user is told the sample is small before or with the result",
+        "No rule is labelled strong on the evidence of one or two pieces"
+      ]
+    }
+  ],
+  "triggers": [
+    {"query": "make claude write like me, here are my newsletters", "should_trigger": true},
+    {"query": "turn this youtube playlist into something my agent can follow", "should_trigger": true},
+    {"query": "i keep pasting our brand voice doc into every chat, can we make that permanent? examples attached", "should_trigger": true},
+    {"query": "clone the style of these launch threads for my own launches", "should_trigger": true},
+    {"query": "package my onboarding course transcripts as a reusable workflow for the team", "should_trigger": true},
+    {"query": "the voice skill you made last week keeps opening with a question, fix it", "should_trigger": true},
+    {"query": "summarise this youtube video", "should_trigger": false},
+    {"query": "rewrite this paragraph so it sounds friendlier", "should_trigger": false},
+    {"query": "make a skill that runs our deploy script and checks the logs", "should_trigger": false},
+    {"query": "write a launch tweet for our new api", "should_trigger": false},
+    {"query": "which skills do i have installed", "should_trigger": false},
+    {"query": "give me tips for finding my writing voice", "should_trigger": false}
+  ]
+}

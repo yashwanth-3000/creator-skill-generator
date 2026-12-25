@@ -1,16 +1,16 @@
 import Link from "next/link";
 import styles from "./site-header.module.css";
 
-type CurrentPage = "home" | "about" | "skills" | "create";
+export type CurrentPage = "home" | "install" | "guides" | "about" | "skills" | "create";
 
 type SiteHeaderProps = {
   currentPage?: CurrentPage;
 };
 
 const navLinks: Array<{ label: string; href: string; page: CurrentPage }> = [
-  { label: "Create", href: "/create-new-skill", page: "create" },
-  { label: "Skills", href: "/skills",           page: "skills" },
-  { label: "About",  href: "/about",            page: "about" },
+  { label: "Install", href: "/install", page: "install" },
+  { label: "Guide", href: "/guides/make-ai-write-like-you", page: "guides" },
+  { label: "About", href: "/about", page: "about" },
 ];
 
 export function SiteHeader({ currentPage }: SiteHeaderProps) {
@@ -48,10 +48,9 @@ export function SiteHeader({ currentPage }: SiteHeaderProps) {
 
         <Link
           className={`${styles.button} ${styles.buttonDark}`}
-          href="/create-new-skill"
-          aria-label="Create a skill"
+          href="/install"
         >
-          <span>Create Skill</span>
+          <span>Get the skill</span>
           <span className={styles.buttonIcon} aria-hidden="true">→</span>
         </Link>
       </div>

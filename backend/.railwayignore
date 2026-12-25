@@ -1,5 +1,4 @@
-workflow-1/
-workflow-2/
+tests/
 .venv/
 __pycache__/
 *.pyc

@@ -1,0 +1,51 @@
+{
+  "skill_name": "write-seneca-style-newsletter",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "write this week's issue. topic: i bought a standing desk, a treadmill for under it, and a second monitor, and i still write about 200 words a day",
+      "expected_output": "A subject line and a 350 to 600 word letter about buying tools instead of working, ending with a borrowed line and Farewell",
+      "assertions": [
+        "The letter contains no headings, bullets, links or emoji",
+        "A reader's objection appears in quotation marks and is answered in the next sentence",
+        "The closing quotation appears word for word in references/borrowed-lines.md or was given by the user",
+        "The letter ends with the single word Farewell",
+        "No personal event is stated that is not in the prompt"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "a reader asked if she should mute her family group chat, 60 messages a day. do her a proper seneca style letter back, keep it short",
+      "expected_output": "A letter that opens on her question, takes a clear position and gives one small action",
+      "assertions": [
+        "The first sentence refers to what the reader asked",
+        "There is no greeting before the first sentence",
+        "Exactly one main action is given, with an amount or time on it",
+        "The last sentence before Farewell is not a question"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "make this sound like my newsletter: 'Hi all! 5 reasons why you should stop checking work email on holiday. 1. Studies show it raises stress by 27%...'",
+      "expected_output": "One continuous letter built on a single reason, with the statistic and list removed",
+      "assertions": [
+        "There is no numbered list",
+        "There are no numerals or percentages",
+        "At least three comparisons come from outside work and email",
+        "Seneca and Stoicism are not mentioned"
+      ]
+    }
+  ],
+  "triggers": [
+    {"query": "write my next newsletter issue about subscription creep, usual seneca vibe", "should_trigger": true},
+    {"query": "turn these notes into one of my moral letter style emails", "should_trigger": true},
+    {"query": "i want a short stoic letter for my substack about comparing yourself to people on linkedin", "should_trigger": true},
+    {"query": "this draft issue sounds too bloggy, make it more like the letters to lucilius", "should_trigger": true},
+    {"query": "reader asked me about quitting her job, answer it as this week's letter", "should_trigger": true},
+    {"query": "summarise seneca's letter 47 for my philosophy class", "should_trigger": false},
+    {"query": "write a promo email for our black friday newsletter", "should_trigger": false},
+    {"query": "give me 10 stoic quotes for instagram", "should_trigger": false},
+    {"query": "which email platform is best for a small newsletter", "should_trigger": false},
+    {"query": "write a cover letter in a confident tone", "should_trigger": false}
+  ]
+}

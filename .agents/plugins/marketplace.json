@@ -1,0 +1,12 @@
+{
+  "name": "creator-skills",
+  "interface": { "displayName": "Creator Skills" },
+  "plugins": [
+    {
+      "name": "creator-skill-generator",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

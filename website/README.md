@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Website
 
-## Getting Started
-
-First, run the development server:
+The site at [creator-skill-generator.vercel.app](https://creator-skill-generator.vercel.app), built with Next.js.
 
 ```bash
+npm install --legacy-peer-deps
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+It needs no keys. The install page and guides are static.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`public/downloads/` and `public/.well-known/` are generated from the skill. After changing the skill, run this from the repository root:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+python3 tools/build_downloads.py
+```
 
-## Learn More
+## Optional: the hosted generator
 
-To learn more about Next.js, take a look at the following resources:
+`/create-new-skill` and `/skills` need a running [backend](../backend/) and a Supabase project. Without them, those pages show the install command instead.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_BACKEND_URL` | Address of the backend |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project address |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase public key |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Before you open a hosted version to the public, add sign-in and row level security. The delete routes have no access check today.

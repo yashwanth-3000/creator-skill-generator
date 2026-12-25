@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "creator-skill-generator",
+      "type": "archive",
+      "description": "Build an installable agent skill from real source material: a creator's tweets, YouTube videos, newsletters, blog posts, podcasts, scripts, or the user's own writing. Produces a tested SKILL.md folder that captures a writing voice or a repeatable method, with every rule traced to a quote. Use this whenever someone wants to turn content into a skill, clone a writing style or brand voice, make an AI write like them or like a specific creator, stop re-explaining their tone in every chat, or package a course, talk or playbook as a reusable workflow, even if they never say the word skill. Also use it to fix or update a skill built this way. Do not use it for a one-off rewrite, a plain summary of a video, or a skill that has no source material behind it.",
+      "url": "/.well-known/agent-skills/creator-skill-generator.zip",
+      "digest": "sha256:1106ab345b42f8ed0f17df903f9996f66ff638f80e116102dc9bf0c564781d00"
+    }
+  ]
+}

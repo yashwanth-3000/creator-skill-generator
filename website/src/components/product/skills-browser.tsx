@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useState, useTransition } from "react";
+import { HostedNotice } from "@/components/hosted-notice";
 import styles from "./skills-browser.module.css";
 import { fetchSkillsFromSupabase, type SkillRow } from "@/lib/supabase";
 
@@ -15,10 +16,10 @@ function zipDownloadUrl(skillName: string) {
 
 function buildInstallCmd(skillName: string, tool: "codex" | "claude") {
   const zipUrl = zipDownloadUrl(skillName);
-  const skillDir = tool === "codex"
-    ? `~/.codex/skills/${skillName}`
-    : `~/.claude/skills/${skillName}`;
-  return `curl -L "${zipUrl}" -o /tmp/${skillName}.zip && mkdir -p ${skillDir} && unzip -o /tmp/${skillName}.zip -d ${skillDir}/ && rm /tmp/${skillName}.zip`;
+  const skillsDir = tool === "codex"
+    ? "~/.agents/skills"
+    : "~/.claude/skills";
+  return `curl -L "${zipUrl}" -o /tmp/${skillName}.zip && mkdir -p ${skillsDir} && unzip -o /tmp/${skillName}.zip -d ${skillsDir} && rm /tmp/${skillName}.zip`;
 }
 
 function InstallButtons({ skillName }: { skillName: string }) {
@@ -170,7 +171,7 @@ export function SkillsBrowser() {
         </div>
       </div>
 
-      {error && <p className={styles.error}>{error}</p>}
+      {error && <HostedNotice />}
 
       <div className={styles.grid}>
         {filteredSkills.length === 0 ? (

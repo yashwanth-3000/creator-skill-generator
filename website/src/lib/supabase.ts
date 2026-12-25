@@ -1,9 +1,15 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+let client: SupabaseClient | null = null;
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+/** Created on first use, so the site builds and runs without a database. */
+function database(): SupabaseClient {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) throw new Error("No database is connected to this site.");
+  client ??= createClient(url, key);
+  return client;
+}
 
 export type SkillRow = {
   id: string;
@@ -31,7 +37,7 @@ export type SkillWithFiles = SkillRow & {
 };
 
 export async function fetchSkillsFromSupabase(): Promise<SkillRow[]> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("skills")
     .select("id, skill_name, display_name, description, source_mode, has_zip, file_count, created_at, source_metadata")
     .order("created_at", { ascending: false });
@@ -43,7 +49,7 @@ export async function fetchSkillsFromSupabase(): Promise<SkillRow[]> {
 export async function fetchSkillDetailFromSupabase(
   skillName: string,
 ): Promise<SkillWithFiles | null> {
-  const { data, error } = await supabase
+  const { data, error } = await database()
     .from("skills")
     .select("*, skill_files(*)")
     .eq("skill_name", skillName)
@@ -54,7 +60,7 @@ export async function fetchSkillDetailFromSupabase(
 }
 
 export async function deleteSkillFromSupabase(skillName: string): Promise<boolean> {
-  const { error } = await supabase
+  const { error } = await database()
     .from("skills")
     .delete()
     .eq("skill_name", skillName);

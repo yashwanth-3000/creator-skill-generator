@@ -1,0 +1,7 @@
+interface:
+  display_name: "Creator Skill Generator"
+  short_description: "Turn real content into a tested agent skill"
+  brand_color: "#F75C30"
+  default_prompt: "Use $creator-skill-generator to turn my last 50 posts into a skill that writes like me."
+policy:
+  allow_implicit_invocation: true

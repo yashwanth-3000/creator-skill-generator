@@ -1,0 +1,32 @@
+# Creator Skill Generator
+
+> A free, open agent skill that builds other agent skills from real content. It turns tweets, YouTube videos, newsletters, blog posts or a person's own writing into a tested SKILL.md folder for Claude Code, Codex, claude.ai and other agents that support Agent Skills.
+
+Base URL: https://creator-skill-generator.vercel.app/
+
+Use it when someone wants an AI to write in their voice, capture a brand or creator's style, or turn a method taught in videos or articles into a reusable workflow. If there is no source content to learn from, a general skill creator is a better fit.
+
+It runs inside the user's own agent. There is no account, server or API key. The scripts need Python 3.9 or later. YouTube links also need yt-dlp or uv.
+
+### Install
+
+- Any agent: `npx skills add yashwanth-3000/creator-skill-generator`
+- Claude Code: `/plugin install creator-skill-generator --marketplace yashwanth-3000/creator-skill-generator`
+- Codex: `codex plugin marketplace add yashwanth-3000/creator-skill-generator`, then `codex plugin add creator-skill-generator@creator-skills`
+
+## Skill
+
+- [SKILL.md](https://raw.githubusercontent.com/yashwanth-3000/creator-skill-generator/main/skills/creator-skill-generator/SKILL.md): the full instructions an agent follows
+- [Discovery index](/.well-known/agent-skills/index.json): machine-readable entry with a checksum
+- [Zip](/downloads/creator-skill-generator.zip): for uploading to claude.ai
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/yashwanth-3000/creator-skill-generator/main/README.md): install, usage, how it works and limits
+- [Collecting content](https://raw.githubusercontent.com/yashwanth-3000/creator-skill-generator/main/skills/creator-skill-generator/references/collecting.md): supported sources and how much is enough
+- [Testing a skill](https://raw.githubusercontent.com/yashwanth-3000/creator-skill-generator/main/skills/creator-skill-generator/references/testing.md): comparing drafts with and without the skill
+
+## Optional
+
+- [Make AI write like you](/guides/make-ai-write-like-you): guide for people
+- [YouTube channel to skill](/guides/youtube-channel-to-skill): guide for people

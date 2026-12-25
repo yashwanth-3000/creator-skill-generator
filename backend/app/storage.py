@@ -30,8 +30,9 @@ class SkillStorageService:
         if include_zip:
             zip_target = bundle_dir.with_suffix(".zip")
             with zipfile.ZipFile(zip_target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                # One top-level folder named after the skill, as claude.ai uploads require
                 for f in files:
-                    archive.write(bundle_dir / f.relative_path, arcname=f.relative_path)
+                    archive.write(bundle_dir / f.relative_path, arcname=f"{skill_name}/{f.relative_path}")
             zip_path = str(zip_target)
 
         return str(bundle_dir), zip_path

@@ -23,10 +23,10 @@ function buildZipDirectUrl(skillName: string) {
 
 function buildInstallCmd(skillName: string, tool: "codex" | "claude") {
   const zipUrl = buildZipDirectUrl(skillName);
-  const skillDir = tool === "codex"
-    ? `~/.codex/skills/${skillName}`
-    : `~/.claude/skills/${skillName}`;
-  return `curl -L "${zipUrl}" -o /tmp/${skillName}.zip && mkdir -p ${skillDir} && unzip -o /tmp/${skillName}.zip -d ${skillDir}/ && rm /tmp/${skillName}.zip`;
+  const skillsDir = tool === "codex"
+    ? "~/.agents/skills"
+    : "~/.claude/skills";
+  return `curl -L "${zipUrl}" -o /tmp/${skillName}.zip && mkdir -p ${skillsDir} && unzip -o /tmp/${skillName}.zip -d ${skillsDir} && rm /tmp/${skillName}.zip`;
 }
 
 type SkillDetailProps = {

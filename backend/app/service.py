@@ -17,6 +17,7 @@ from app.schemas import (
     GenerateSkillResponse,
     GeneratedFile,
 )
+from app.quotes import unverified_quotes
 from app.storage import SkillStorageService
 from app.supabase_store import SupabaseSkillStore
 
@@ -46,7 +47,7 @@ class SkillGenerationService:
         raw_name, files = self.crew.run(request)
         skill_name = _slugify(raw_name)
         files = self._post_process(skill_name, files, request.include_openai_yaml)
-        warnings = self._check(skill_name, files)
+        warnings = self._check(skill_name, files, request.creator_content)
 
         output_path = None
         zip_path = None
@@ -112,7 +113,7 @@ class SkillGenerationService:
             raw_name, files = result_holder[0]
             skill_name = _slugify(raw_name)
             files = self._post_process(skill_name, files, request.include_openai_yaml)
-            warnings = self._check(skill_name, files)
+            warnings = self._check(skill_name, files, request.creator_content)
 
             output_path = None
             zip_path = None
@@ -221,8 +222,6 @@ class SkillGenerationService:
             if fm_end != -1:
                 fm_block = stripped[4:fm_end]
                 body = stripped[fm_end + 5:].lstrip("\n")
-                if f"name: {skill_name}" in fm_block:
-                    return stripped
                 desc = self._extract_desc(fm_block)
                 return self._build_frontmatter(skill_name, desc, body)
 
@@ -239,19 +238,36 @@ class SkillGenerationService:
         return self._build_frontmatter(skill_name, desc, body)
 
     def _build_frontmatter(self, skill_name: str, desc: str | None, body: str) -> str:
-        desc = desc or "Generated skill"
-        safe_desc = desc.replace('"', '\\"')
+        # The Agent Skills spec caps descriptions at 1024 characters, and claude.ai
+        # rejects angle brackets. json.dumps gives a valid YAML double-quoted string.
+        desc = " ".join(re.sub(r"[<>]", "", desc or "").split())
+        if not desc:
+            desc = f"Create content with the {skill_name} style. Use when the user asks for it by name."
+        if len(desc) > 1024:
+            desc = desc[:1024].rsplit(" ", 1)[0]
         return (
             f"---\nname: {skill_name}\n"
-            f'description: "{safe_desc}"\n'
+            f"description: {json.dumps(desc, ensure_ascii=False)}\n"
             f"---\n\n{body}\n"
         )
 
     def _extract_desc(self, fm_text: str) -> str | None:
-        match = re.search(r"description:\s*(.+)", fm_text)
-        if match:
-            return match.group(1).strip().strip('"').strip("'")
-        return None
+        # Folded or literal block: description: > followed by indented lines
+        block = re.search(r"^description:[ \t]*[>|][+-]?[ \t]*\n((?:[ \t]+.*(?:\n|$))+)", fm_text, re.MULTILINE)
+        if block:
+            return " ".join(block.group(1).split())
+        match = re.search(r"^description:[ \t]*(.+)", fm_text, re.MULTILINE)
+        if not match:
+            return None
+        value = match.group(1).strip()
+        if len(value) > 1 and value[0] == value[-1] == '"':
+            try:
+                return json.loads(value)
+            except ValueError:
+                return value[1:-1]
+        if len(value) > 1 and value[0] == value[-1] == "'":
+            return value[1:-1].replace("''", "'")
+        return value
 
     def _fix_default_prompt(self, content: str, skill_name: str) -> str:
         prompt = f"Use ${skill_name} to execute this skill workflow."
@@ -269,7 +285,7 @@ class SkillGenerationService:
     # Soft checks — return warnings, never block
     # ------------------------------------------------------------------
 
-    def _check(self, skill_name: str, files: list[GeneratedFile]) -> list[str]:
+    def _check(self, skill_name: str, files: list[GeneratedFile], source: str = "") -> list[str]:
         warnings: list[str] = []
         paths = {f.relative_path for f in files}
 
@@ -294,9 +310,14 @@ class SkillGenerationService:
             if ref.relative_path not in skill_md:
                 warnings.append(f"SKILL.md doesn't link to {ref.relative_path}")
 
+        if source:
+            sources_md = next((f.content for f in files if f.relative_path == "references/sources.md"), "")
+            for quote in unverified_quotes(sources_md, source):
+                warnings.append(f'Quote in references/sources.md is not in the source: "{quote[:80]}"')
+
         return warnings
 
 
 def _slugify(name: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", name.strip().lower()).strip("-")
-    return slug[:63] or "generated-skill"
+    return slug[:64].strip("-") or "generated-skill"

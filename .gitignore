@@ -38,3 +38,10 @@ video-scripts/
 
 # Lock files (large, reproducible)
 **/uv.lock
+
+# TestSprite writes your API key into this file
+**/testsprite_tests/tmp/
+extras/testsprite/**/config.json
+
+# Working files made while building a skill
+skill-work/

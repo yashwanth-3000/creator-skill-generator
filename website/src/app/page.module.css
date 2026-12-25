@@ -258,6 +258,11 @@
   color: var(--token-copy);
 }
 
+.heroCommand {
+  max-width: 540px;
+  margin-top: 28px;
+}
+
 .heroActions {
   display: flex;
   flex-wrap: wrap;
@@ -761,7 +766,7 @@
     background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.featureCard h4 {
+.featureCard h2 {
   margin-top: 16px;
   font-size: 24px;
   font-weight: 500;

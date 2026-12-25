@@ -1,0 +1,6 @@
+interface:
+  display_name: "Seneca-Style Newsletter"
+  short_description: "Write short newsletter issues like Seneca's letters"
+  default_prompt: "Use $write-seneca-style-newsletter to write an issue about the forty browser tabs I never close."
+policy:
+  allow_implicit_invocation: true

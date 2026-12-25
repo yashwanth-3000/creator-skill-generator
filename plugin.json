@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "creator-skill-generator",
+  "version": "2.0.0",
+  "description": "Turn tweets, YouTube videos, newsletters, blog posts or your own writing into a tested agent skill.",
+  "author": {
+    "name": "Yashwanth Krishna",
+    "url": "https://github.com/yashwanth-3000"
+  },
+  "homepage": "https://creator-skill-generator.vercel.app",
+  "repository": "https://github.com/yashwanth-3000/creator-skill-generator",
+  "keywords": ["agent-skills", "skill-generator", "skill-builder", "writing-style", "brand-voice", "content-creation"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Creator Skill Generator",
+        "shortDescription": "Turn real content into a tested agent skill",
+        "category": "Productivity"
+      }
+    }
+  }
+}
